@@ -1,0 +1,103 @@
+---
+// Starter header: brand, main menu, phone and quote button, and the phone menu (a <dialog>, menu.js).
+// Its structure and class names are a starting point: restyle and extend it to the new design
+// (dropdowns, announcement bar, sticky call bar...). Styles: critical.css (first screen) and
+// styles/pages/header/header.scss (mobile menu and the rest).
+import Brand from "./Brand.astro";
+import Icon from "./Svg.astro";
+import { contactLinks, publicSite } from "../data/client.js";
+import { header, navigation } from "../data/site.js";
+
+// Marks the current page, and the parent item of pages under it (/services/x/ marks Services).
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const currentOf = (href: string) =>
+    href === path ? "page" : href !== "/" && path.startsWith(href) ? "true" : undefined;
+---
+
+<header id="header" class="header">
+    <div class="header__wrapper container">
+        <Brand />
+
+        <nav class="header__nav" aria-label={navigation.mainLabel}>
+            <ul class="header__list">
+                {
+                    navigation.items.map((item) => {
+                        const current = currentOf(item.href);
+                        return (
+                            <li class="header__item">
+                                <a
+                                    class:list={["header__link", { "header__link--current": current }]}
+                                    href={item.href}
+                                    aria-current={current}
+                                >
+                                    {item.label}
+                                </a>
+                            </li>
+                        );
+                    })
+                }
+            </ul>
+        </nav>
+
+        <div class="header__actions">
+            <a class="header__phone" href={contactLinks.tel}>
+                <span class="header__phone-icon" aria-hidden="true">
+                    <Icon name="phone" src="abovethefold" size={18} />
+                </span>
+                <span class="header__phone-text">
+                    <span class="header__phone-caption">{header.phoneCaption}</span>
+                    <span class="header__phone-number">{publicSite.contact.phone}</span>
+                </span>
+            </a>
+            <a class="btn btn--primary header__cta" href={contactLinks.quote}>{header.cta}</a>
+            <a class="header__call" href={contactLinks.tel} aria-label={header.callLabel}>
+                <Icon name="phone" src="abovethefold" size={19} />
+            </a>
+            <button
+                class="header__menu-toggler"
+                type="button"
+                aria-label={navigation.openLabel}
+                aria-controls="mobile-navigation"
+                aria-expanded="false"
+                aria-haspopup="dialog"
+            >
+                <Icon name="menu" src="abovethefold" size={20} />
+            </button>
+        </div>
+    </div>
+
+    <dialog class="mobile-menu" id="mobile-navigation" aria-label={navigation.menuLabel}>
+        <div class="mobile-menu__top">
+            <Brand />
+            <button class="mobile-menu__close" type="button" aria-label={navigation.closeLabel} autofocus>
+                <Icon name="x" src="abovethefold" size={20} />
+            </button>
+        </div>
+
+        <nav class="mobile-menu__nav" aria-label={navigation.mobileLabel}>
+            <ul class="mobile-menu__list">
+                {
+                    navigation.items.map((item) => {
+                        const current = currentOf(item.href);
+                        return (
+                            <li class="mobile-menu__item">
+                                <a
+                                    class:list={["mobile-menu__link", { "mobile-menu__link--current": current }]}
+                                    href={item.href}
+                                    aria-current={current}
+                                >
+                                    {item.label}
+                                </a>
+                            </li>
+                        );
+                    })
+                }
+            </ul>
+        </nav>
+
+        <div class="mobile-menu__actions">
+            <a class="btn btn--primary btn--block" href={contactLinks.quote}>{header.cta}</a>
+            <a class="btn btn--outline btn--block" href={contactLinks.tel}>{header.callLabel}</a>
+        </div>
+    </dialog>
+</header>

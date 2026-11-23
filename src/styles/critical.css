@@ -1,0 +1,469 @@
+/* Shared first-screen CSS, inlined on every page: fonts, design tokens, the reset, buttons and small shared
+   pieces, and the header. A page's own first-screen CSS is in
+   src/styles/pages/<folder>/critical.css (inner-page hero: pages/inner/critical.css; blocks several pages
+   share: pages/sections/critical/), passed to Layout through its `critical` prop. Plain CSS: write media
+   queries with the breakpoint values in utils/_mixins.scss. */
+
+/* Fonts: placeholder files in public/fonts (Inter Tight headings, Inter body, Instrument Serif italic accent;
+   Latin subsets, OFL). Replace the files, keep the family names, when the new design picks its fonts. */
+@font-face {
+    font-display: swap;
+    font-family: Heading;
+    font-style: normal;
+    font-weight: 100 900;
+    src: url(/fonts/heading-var.woff2) format("woff2");
+}
+@font-face {
+    font-display: swap;
+    font-family: Body;
+    font-style: normal;
+    font-weight: 100 900;
+    src: url(/fonts/body-var.woff2) format("woff2");
+}
+@font-face {
+    font-display: swap;
+    font-family: Accent;
+    font-style: italic;
+    font-weight: 400;
+    src: url(/fonts/accent-italic.woff2) format("woff2");
+}
+/* Arial shaped like Inter, so text does not jump when the web font arrives. */
+@font-face {
+    font-family: Body Fallback;
+    src: local("Arial");
+    size-adjust: 107.12%;
+    ascent-override: 90.44%;
+    descent-override: 22.52%;
+    line-gap-override: 0%;
+}
+:root {
+    /* Design tokens: names stay, values are neutral placeholders. Set them from the new design.pen variables.
+       Surfaces never blend: background, white (cards) and offwhite/tint must all differ.
+       Fluid tokens run from the 390px phone design to the 1440px desktop design. */
+    --color-primary: #1f1f1f;
+    --color-secondary: #3a3a3a;
+    --color-tertiary: #5a5a5a;
+    --color-accent: #8a8a8a;
+    --color-heading-white: var(--color-white);
+    --color-heading-dark: var(--color-primary);
+    --color-text-white: #c8c8c8;
+    --color-text-dark: #555;
+    --color-background: #f4f4f4;
+    --color-white: #fff;
+    --color-offwhite: #e9e9e9;
+    --color-dark: #111;
+    --color-hover: #6f6f6f;
+    --color-success: #2e9e5b;
+    --color-error: #d64545;
+    --color-warning: #e8b23a;
+    --color-border: #dcdcdc;
+    --color-border-light: #ffffff24;
+    --color-tint: #e0e0e0;
+    --color-star: #f5b83d;
+    --color-facebook: #1877f2;
+    --color-google-green: #34a853;
+    --color-bbb: #005a78;
+    --color-angi: #ff6153;
+    --font-heading: Heading, Body Fallback, system-ui, sans-serif;
+    --font-body:
+        Body, Body Fallback, system-ui, -apple-system, Helvetica, Arial,
+        sans-serif;
+    --font-accent: Accent, Georgia, "Times New Roman", serif;
+    --fs-xsm: 1.4rem;
+    --fs-sm: 1.5rem;
+    --fs-base: 1.6rem;
+    --fs-md: 1.8rem;
+    --fs-lg: 2rem;
+    --fs-xl: 2.4rem;
+    --fs-fluid-md: clamp(2.6rem, 2.08rem + 1.333vw, 4rem);
+    --fs-fluid-ml: clamp(3.4rem, 2.583rem + 2.095vw, 5.6rem);
+    --fs-fluid-lg: clamp(3.4rem, 2.286rem + 2.857vw, 6.4rem);
+    --fs-fluid-xl: clamp(4.4rem, 2.691rem + 4.381vw, 9rem);
+    --fs-accent-md: clamp(2.9rem, 2.269rem + 1.619vw, 4.6rem);
+    --fs-accent-ml: clamp(3.8rem, 2.834rem + 2.476vw, 6.4rem);
+    --fs-accent-lg: clamp(3.8rem, 2.537rem + 3.238vw, 7.2rem);
+    --fs-accent-xl: clamp(4.8rem, 2.869rem + 4.952vw, 10rem);
+    --space-3xsm: 4px;
+    --space-2xsm: 8px;
+    --space-xsm: 12px;
+    --space-sm: 16px;
+    --space-md: 20px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 36px;
+    --space-3xl: 40px;
+    --space-fluid-xsm: clamp(1.2rem, 0.903rem + 0.762vw, 2rem);
+    --space-fluid-sm: clamp(1.6rem, 1.08rem + 1.333vw, 3rem);
+    --space-fluid-md: clamp(2.4rem, 1.806rem + 1.524vw, 4rem);
+    --space-fluid-lg: clamp(3.2rem, 2.606rem + 1.524vw, 4.8rem);
+    --space-fluid-xl: clamp(3.6rem, 2.263rem + 3.429vw, 7.2rem);
+    --space-fluid-2xl: clamp(7.2rem, 5.417rem + 4.571vw, 12rem);
+    --gutter: clamp(1.6rem, -1.52rem + 8vw, 10rem);
+    --round-sm: 8px;
+    --round-md: 12px;
+    --round-lg: 20px;
+    --round-xl: 30px;
+    --round-2xl: 40px;
+    --round-pill: 999px;
+    --transition: 0.3s ease;
+    --line-thickness: 2px;
+}
+section,
+footer {
+    overflow: clip;
+}
+*,
+::after,
+::before {
+    box-sizing: border-box;
+}
+html {
+    font-size: 62.5%;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+body {
+    padding: 0;
+    min-height: 100vh;
+    min-width: 320px;
+    font-size: var(--fs-base);
+    font-family: var(--font-body);
+    font-weight: 400;
+    text-rendering: optimizeSpeed;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+}
+body,
+html {
+    line-height: 1.5;
+}
+/* Scrollbar: here, not in base.scss, so the page width does not change when the deferred styles load. */
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-track {
+    position: absolute;
+    background-color: var(--color-primary);
+    border-radius: 50px;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 100px;
+    height: 120px;
+}
+blockquote,
+body,
+button,
+dd,
+dl,
+figure,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+input,
+p,
+select,
+textarea {
+    margin: 0;
+}
+/* :where() keeps the list reset at zero specificity, so a list's own class can set its margin and padding. */
+:where(ol[class], ul[class]) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+button,
+h3,
+h4,
+input,
+label {
+    line-height: 1.1;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    text-rendering: optimizeLegibility;
+    color: var(--color-heading-dark);
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    overflow-wrap: break-word;
+}
+h1 {
+    font-size: var(--fs-fluid-xl);
+}
+h2 {
+    font-size: var(--fs-fluid-lg);
+}
+h3 {
+    font-size: var(--fs-xl);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+h4 {
+    font-size: var(--fs-lg);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+}
+.flex {
+    display: flex;
+}
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+.flex-row {
+    display: flex;
+    flex-direction: row;
+}
+.flex-center-y {
+    display: flex;
+    align-items: center;
+}
+.flex-center-x {
+    display: flex;
+    justify-content: center;
+}
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/*======== Buttons ========*/
+/* Starting rules only: the new design sets the look (shape, colours, icons). */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xsm);
+    min-height: 48px;
+    padding: var(--space-xsm) var(--space-lg);
+    border: 1px solid transparent;
+    border-radius: var(--round-pill);
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    line-height: 1.1;
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+}
+.btn--block {
+    width: 100%;
+}
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.btn--primary:hover {
+    background-color: var(--color-secondary);
+}
+.btn--outline {
+    border-color: var(--color-border);
+    color: var(--color-heading-dark);
+}
+.btn--outline:hover {
+    border-color: var(--color-primary);
+}
+/*======== Brand ========*/
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xsm);
+    color: var(--color-heading-dark);
+}
+.brand__mark {
+    flex: none;
+    width: 36px;
+    height: 36px;
+}
+.logo__bg {
+    fill: var(--color-primary);
+}
+.logo__icon {
+    color: var(--color-white);
+}
+.brand__name {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.brand__subtitle {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+}
+.brand--light {
+    color: var(--color-white);
+}
+.brand--light .logo__bg {
+    fill: var(--color-white);
+}
+.brand--light .logo__icon {
+    color: var(--color-primary);
+}
+.brand--light .brand__subtitle {
+    color: var(--color-text-white);
+}
+.container {
+    display: flex;
+    flex-flow: column;
+    max-width: 1440px;
+    padding-inline: var(--gutter);
+    width: 100%;
+    margin-inline: auto;
+    gap: var(--space-fluid-lg);
+}
+/* Accent words inside headings, e.g. the city in the hero title. */
+.marked-text {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.12em;
+    letter-spacing: -0.01em;
+}
+h1 .marked-text {
+    font-size: var(--fs-accent-xl);
+}
+h2 .marked-text {
+    font-size: var(--fs-accent-lg);
+    color: var(--color-tertiary);
+}
+.skip-link {
+    position: absolute;
+    top: var(--space-2xsm);
+    left: var(--space-2xsm);
+    z-index: 100;
+    padding: var(--space-xsm) var(--space-sm);
+    border-radius: var(--round-sm);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-weight: 600;
+    transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+    transform: none;
+}
+/* Phone and wider-screen versions of the same text: only one shows. */
+.text-long {
+    display: none;
+}
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+/*======== Header ========*/
+.header {
+    position: relative;
+    z-index: 10;
+}
+.header__wrapper {
+    flex-flow: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-block: var(--space-sm);
+}
+.header__nav,
+.header__phone,
+.header__cta {
+    display: none;
+}
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+}
+.header__call,
+.header__menu-toggler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--round-pill);
+    background: none;
+    color: var(--color-heading-dark);
+    cursor: pointer;
+}
+.header__list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+}
+.header__link {
+    display: inline-flex;
+    padding: var(--space-2xsm) var(--space-xsm);
+    color: var(--color-heading-dark);
+    font-weight: 500;
+}
+.header__link--current {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+.header__phone {
+    align-items: center;
+    gap: var(--space-2xsm);
+    color: var(--color-heading-dark);
+}
+.header__phone-text {
+    display: none;
+    flex-direction: column;
+}
+.header__phone-caption {
+    font-size: 1.2rem;
+    color: var(--color-text-dark);
+}
+.header__phone-number {
+    font-weight: 600;
+}
+.mobile-menu:not([open]) {
+    display: none;
+}
+@media (min-width: 768px) {
+    .text-long {
+        display: inline;
+    }
+    .text-short {
+        display: none;
+    }
+}
+@media (min-width: 1200px) {
+    .header__nav,
+    .header__phone {
+        display: flex;
+    }
+    .header__cta {
+        display: inline-flex;
+    }
+    .header__call,
+    .header__menu-toggler {
+        display: none;
+    }
+}
+@media (min-width: 1366px) {
+    .header__phone-text {
+        display: flex;
+    }
+}

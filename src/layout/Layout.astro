@@ -1,0 +1,288 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import utfFooterCss from "../styles/pages/footer/footer.scss?url";
+import headerCss from "../styles/pages/header/header.scss?url";
+import sectionsCss from "../styles/pages/sections/sections.scss?url";
+import baseStyle from "../styles/globals/base.scss?url";
+import { transform } from "lightningcss";
+import criticalCss from "../styles/critical.css?raw";
+import innerCriticalCss from "../styles/pages/inner/critical.css?raw";
+import type { Crumb } from "../components/Breadcrumbs.astro";
+import { getImage } from "astro:assets";
+import { publicSite } from "../data/client.js";
+import { breadcrumbs as crumbLabels, navigation, seo } from "../data/site.js";
+// Default sharing image (1200 x 630 at build). Replace the file with the new site's hero photo.
+import ShareImage from "../assets/images/share/share.jpg";
+
+// Define TypeScript props for flexible page-level SEO configuration
+interface Props {
+    title?: string;
+    description?: string;
+    keywords?: string;
+    author?: string;
+    ogImage?: string;
+    ogType?: string;
+    canonicalUrl?: string;
+    robots?: string;
+    // Extra schema.org nodes for this page (FAQPage, BlogPosting...), added to the site graph.
+    schema?: Record<string, unknown>[];
+    // Inner pages: the same items the page hero's Breadcrumbs show. Adds the page's WebPage (or `pageType`)
+    // and BreadcrumbList nodes to the structured data.
+    breadcrumbs?: Crumb[];
+    pageType?: string;
+    // This page's own first-screen CSS (`?raw` imports of its critical.css files), inlined after the shared
+    // critical.css and, on inner pages, pages/inner/critical.css.
+    critical?: string[];
+    // Critical files of shared blocks this page shows further down (`?url` imports): loaded deferred, before
+    // the other stylesheets, so those still override them as when they were inline.
+    criticalLater?: string[];
+}
+
+// Each page's inline CSS, minified once per combination of critical files.
+const minified = new Map<string, string>();
+function minifyCss(css: string) {
+    if (!minified.has(css)) {
+        minified.set(css, transform({ filename: "critical.css", code: Buffer.from(css), minify: true }).code.toString());
+    }
+    return minified.get(css)!;
+}
+
+// Page defaults come from src/data so a reskin never touches this file.
+const {
+    title: fullTitle = seo.home.title,
+    description = seo.home.description,
+    keywords,
+    author = publicSite.name,
+    ogImage, // Falls back to the hero photo below.
+    ogType = "website",
+    canonicalUrl,
+    robots = "index, follow",
+    schema = [],
+    breadcrumbs,
+    pageType = "WebPage",
+    critical = [],
+    criticalLater = [],
+} = Astro.props;
+// Titles stay under about 60 characters: a long one swaps the full company name for its first word
+// ("| Acme Home Services" → "| Acme"); still too long, it drops that ending.
+const brandWord = publicSite.name.split(" ")[0];
+const shortTitle = fullTitle.length > 60 ? fullTitle.replace(publicSite.name, brandWord) : fullTitle;
+const brandEnding = ` | ${brandWord}`;
+const title = shortTitle.length > 60 && shortTitle.endsWith(brandEnding) ? shortTitle.slice(0, -brandEnding.length) : shortTitle;
+
+// Inline CSS: the shared first screen, the inner-page hero when the page has one (every page with
+// breadcrumbs), then the page's own.
+// Minified as it is inlined, so the comments in the critical files stay in the source only.
+const inlineCss = minifyCss(
+    [criticalCss, breadcrumbs ? innerCriticalCss : "", ...critical]
+        .filter(Boolean)
+        .join("\n"),
+);
+const deferredCritical = criticalLater;
+
+// Default sharing image, cropped to the 1200x630 social card size.
+const defaultShare = await getImage({ src: ShareImage, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 75 });
+const shareImage = new URL(ogImage || defaultShare.src, publicSite.websiteUrl).href;
+
+// Dynamically generate the current absolute URL for canonical tag
+const cleanCanonical =
+    canonicalUrl || new URL(Astro.url.pathname, publicSite.websiteUrl).href;
+
+// Structured data: replace the placeholder facts in src/data/client.js with the client's verified details.
+const { address, contact, hours } = publicSite;
+const siteUrl = publicSite.websiteUrl;
+const businessId = `${siteUrl}/#business`;
+const business = {
+    "@type": "LocalBusiness",
+    "@id": businessId,
+    name: publicSite.name,
+    url: siteUrl,
+    image: shareImage,
+    logo: new URL("/favicon.svg", siteUrl).href,
+    description: seo.organizationDescription,
+    telephone: contact.phoneHref,
+    email: contact.email,
+    priceRange: seo.priceRange,
+    foundingDate: String(publicSite.foundingYear),
+    openingHours: hours.schema,
+    areaServed: publicSite.areas.map((name) => ({ "@type": "City", name })),
+    address: {
+        "@type": "PostalAddress",
+        streetAddress: address.street,
+        addressLocality: address.locality,
+        addressRegion: address.region,
+        postalCode: address.postalCode,
+        addressCountry: address.country,
+    },
+    founder: {
+        "@type": "Person",
+        name: publicSite.owner,
+    },
+    // When the site gets a services list (src/data/services.js), add its hasOfferCatalog here.
+    sameAs: Object.values(publicSite.social).filter(Boolean),
+};
+const website = {
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: siteUrl,
+    name: publicSite.name,
+    inLanguage: "en-US",
+    publisher: { "@id": businessId },
+};
+// Inner pages: the page itself and its breadcrumb trail (Home first, the current page last).
+const pageSchema = breadcrumbs
+    ? [
+          {
+              "@type": pageType,
+              "@id": `${cleanCanonical}#webpage`,
+              url: cleanCanonical,
+              name: title,
+              description,
+              inLanguage: "en-US",
+              isPartOf: { "@id": website["@id"] },
+              about: { "@id": businessId },
+              breadcrumb: { "@id": `${cleanCanonical}#breadcrumb` },
+          },
+          {
+              "@type": "BreadcrumbList",
+              "@id": `${cleanCanonical}#breadcrumb`,
+              itemListElement: [{ label: crumbLabels.home, href: "/" }, ...breadcrumbs].map((crumb, index, all) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name: crumb.label,
+                  item: index === all.length - 1 ? cleanCanonical : new URL(crumb.href ?? "/", siteUrl).href,
+              })),
+          },
+      ]
+    : [];
+const schemaData = {
+    "@context": "https://schema.org",
+    "@graph": [business, website, ...pageSchema, ...schema],
+};
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <!-- SEO Technical Meta Tags -->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <meta name="robots" content={robots} />
+        <meta name="author" content={author} />
+
+        <!-- Primary SEO Meta Tags -->
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        {keywords && <meta name="keywords" content={keywords} />}
+        <link rel="canonical" href={cleanCanonical} />
+
+        <!-- Open Graph / Facebook (Crucial for Social Media visibility & CTR) -->
+        <meta property="og:type" content={ogType} />
+        <meta property="og:url" content={cleanCanonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={shareImage} />
+        {!ogImage && <meta property="og:image:width" content={String(defaultShare.attributes.width)} />}
+        {!ogImage && <meta property="og:image:height" content={String(defaultShare.attributes.height)} />}
+        <meta property="og:image:alt" content={seo.shareImageAlt} />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:site_name" content={publicSite.name} />
+
+        <!-- Twitter Card Meta Tags (Optimizes display on X/Twitter) -->
+        <meta
+            name="twitter:card"
+            content="summary_large_image"
+        />
+        <meta name="twitter:url" content={cleanCanonical} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={shareImage} />
+        <meta name="twitter:image:alt" content={seo.shareImageAlt} />
+
+        <!-- Favicons & Touch Icons (Points to public/favicon.svg) -->
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/favicon.svg" />
+
+        <!-- Font Preloading (Improves Page Speed / Core Web Vitals which is a key Google ranking factor) -->
+        <link
+            rel="preload"
+            href="/fonts/body-var.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="/fonts/heading-var.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="/fonts/accent-italic.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+
+        <!-- Inline Critical CSS for Page Load Speed Optimization -->
+        <style is:inline set:html={inlineCss}></style>
+
+        <!-- Rich JSON-LD Structured Data / Schema Markup for Search Engines -->
+        <script
+            type="application/ld+json"
+            set:html={JSON.stringify(schemaData)}
+        />
+    </head>
+    <body>
+        <a href="#main" class="skip-link">{navigation.skipLink}</a>
+        <Header />
+        <main id="main">
+            <slot />
+        </main>
+        <Footer />
+
+        <!-- Deferred Non-Critical CSS; first the critical files of blocks this page shows further down -->
+        {deferredCritical.map((href) => <link rel="stylesheet" href={href} media="print" onload="this.media='all'" />)}
+        <link
+            rel="stylesheet"
+            href={baseStyle}
+            media="print"
+            onload="this.media='all'"
+        />
+        <link
+            rel="stylesheet"
+            href={headerCss}
+            media="print"
+            onload="this.media='all'"
+        />
+        <link
+            rel="stylesheet"
+            href={sectionsCss}
+            media="print"
+            onload="this.media='all'"
+        />
+        <slot name="bottom-style" />
+        <link
+            rel="stylesheet"
+            href={utfFooterCss}
+            media="print"
+            onload="this.media='all'"
+        />
+
+        <!-- Fallback for users with JavaScript disabled -->
+        <noscript>
+            {deferredCritical.map((href) => <link rel="stylesheet" href={href} />)}
+            <link rel="stylesheet" href={baseStyle} />
+            <link rel="stylesheet" href={headerCss} />
+            <link rel="stylesheet" href={sectionsCss} />
+            <link rel="stylesheet" href={utfFooterCss} />
+        </noscript>
+
+        <!-- Scripts -->
+        <script src="../code/interaction.js"></script>
+    </body>
+</html>

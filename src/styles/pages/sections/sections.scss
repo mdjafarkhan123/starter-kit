@@ -1,0 +1,4 @@
+@use "../../utils" as *;
+
+// Sections several pages share (reviews, final CTA, FAQ...), deferred on every page. Their first-screen rules,
+// when a page shows them on its first screen, go in pages/sections/critical/<block>.css.

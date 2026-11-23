@@ -1,0 +1,66 @@
+@use "../../utils" as *;
+
+// Header styles that are not needed on the first screen. The first-screen header is in critical.css.
+
+// Mobile menu: full-screen dialog opened from the header (below 1200px), menu.js.
+.mobile-menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-md) var(--gutter);
+    border: 0;
+    background-color: var(--color-background);
+
+    &[open] {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xl);
+    }
+
+    &__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid var(--color-border);
+        border-radius: var(--round-pill);
+        background: none;
+        color: var(--color-heading-dark);
+        cursor: pointer;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__link {
+        display: block;
+        padding-block: var(--space-sm);
+        border-bottom: 1px solid var(--color-border);
+        font-family: var(--font-heading);
+        font-size: var(--fs-xl);
+        color: var(--color-heading-dark);
+
+        &--current {
+            text-decoration: underline;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xsm);
+        margin-top: auto;
+    }
+}

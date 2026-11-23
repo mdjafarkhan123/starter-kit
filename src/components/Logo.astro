@@ -1,0 +1,32 @@
+---
+// Brand mark, drawn inline from src/assets/images/logo/logo.svg so its colours can come from CSS
+// (.logo__bg, .logo__icon). A reskin replaces that file, never this one.
+import logoSvg from "../assets/images/logo/logo.svg?raw";
+
+interface Props {
+    width?: string | number;
+    height?: string | number;
+    class?: string;
+}
+
+const { width = 40, height = 40, class: className = "", ...rest } = Astro.props;
+// The file's own viewBox and its shapes, without comments; this tag sets the size and hides it from screen readers.
+const viewBox = logoSvg.match(/<svg[^>]*\sviewBox="([^"]+)"/)?.[1] ?? "0 0 40 40";
+const shapes = logoSvg
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/^[\s\S]*?<svg[^>]*>/, "")
+    .replace(/<\/svg>\s*$/, "")
+    .trim();
+---
+
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox={viewBox}
+    width={width}
+    height={height}
+    class:list={["logo", className]}
+    aria-hidden="true"
+    focusable="false"
+    {...rest}
+    set:html={shapes}
+/>

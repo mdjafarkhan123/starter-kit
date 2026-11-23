@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Prettify<T> = {
+    [K in keyof T]: T[K];
+} & {};
+
+type Props = Prettify<
+    HTMLAttributes<"svg"> & {
+        /** Rendered width and height in px. Default: 24 */
+        size?: number;
+        /** Symbol ID inside the sprite. */
+        name?: string;
+        /** Sprite file: "abovethefold" or "sprite". Default: "sprite" */
+        src?: string;
+        className?: string;
+    }
+>;
+
+const {
+    size = 24,
+    name = "icon",
+    src = "sprite",
+    className = "svg-icon",
+}: Props = Astro.props;
+---
+
+<!-- Icons are decorative; give the surrounding control its accessible name. -->
+<svg
+    class={`icon ${className}`}
+    style="aspect-ratio: 1 / 1;"
+    width={size}
+    height={size}
+    aria-hidden="true"
+    focusable="false"
+    data-sprite
+>
+    <use href={`/${src}.svg#${name}`}></use>
+</svg>

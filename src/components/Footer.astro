@@ -1,0 +1,61 @@
+---
+// Starter footer: brand, menu, contact and hours, social links and the copyright line.
+// Restyle and extend it to the new design. Styles: styles/pages/footer/footer.scss.
+import Brand from "./Brand.astro";
+import { contactLinks, publicSite } from "../data/client.js";
+import { footer, navigation } from "../data/site.js";
+
+const social = Object.entries(publicSite.social).filter(([, href]) => href);
+---
+
+<footer class="footer" aria-label={footer.label}>
+    <div class="footer__wrapper container">
+        <div class="footer__brand">
+            <Brand tone="light" />
+            <p class="footer__license">{publicSite.license}</p>
+        </div>
+
+        <nav class="footer__nav" aria-label={footer.navLabel}>
+            <ul class="footer__list">
+                {
+                    navigation.items.map((item) => (
+                        <li>
+                            <a class="footer__link" href={item.href}>{item.label}</a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
+
+        <div class="footer__contact">
+            <p class="footer__heading">{footer.contactHeading}</p>
+            <a class="footer__link" href={contactLinks.tel}>{publicSite.contact.phone}</a>
+            <a class="footer__link" href={contactLinks.mail}>{publicSite.contact.email}</a>
+            <address class="footer__address">
+                {publicSite.address.street}, {publicSite.address.locality}, {publicSite.address.region}
+                {" "}{publicSite.address.postalCode}
+            </address>
+        </div>
+
+        <div class="footer__hours">
+            <p class="footer__heading">{footer.hoursHeading}</p>
+            <p>{publicSite.hours.label}</p>
+        </div>
+
+        {
+            social.length > 0 && (
+                <ul class="footer__social">
+                    {social.map(([name, href]) => (
+                        <li>
+                            <a class="footer__link" href={href} target="_blank" rel="noopener noreferrer">
+                                {name}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            )
+        }
+
+        <p class="footer__copyright">{footer.copyright}</p>
+    </div>
+</footer>

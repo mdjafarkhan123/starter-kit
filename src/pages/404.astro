@@ -1,0 +1,23 @@
+---
+// Any wrong address. The host serves 404.html with a 404 status; the page is kept out of Google and the
+// sitemap. Redesign it with the new site: it must look like a 404 at a glance, not like a copied hero.
+// Its first-screen styles are in styles/pages/not-found/critical.css.
+import Layout from "../layout/Layout.astro";
+import { contactLinks } from "../data/client.js";
+import { notFoundPage as copy } from "../data/not-found.js";
+import notFoundCriticalCss from "../styles/pages/not-found/critical.css?raw";
+---
+
+<Layout critical={[notFoundCriticalCss]} title={copy.seo.title} description={copy.seo.description} robots="noindex, follow">
+    <section id="not-found" class="not-found" aria-labelledby="not-found-heading">
+        <div class="not-found__wrapper container">
+            <p class="not-found__numerals" aria-hidden="true">{copy.numerals}</p>
+            <h1 id="not-found-heading" class="not-found__title">{copy.title}</h1>
+            <p class="not-found__text">{copy.text}</p>
+            <div class="not-found__actions">
+                <a class="btn btn--primary" href="/">{copy.home}</a>
+                <a class="btn btn--outline" href={contactLinks.tel}>{copy.call}</a>
+            </div>
+        </div>
+    </section>
+</Layout>

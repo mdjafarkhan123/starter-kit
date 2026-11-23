@@ -1,0 +1,9 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# Agent coordination
+/.agent-work/
+/.worktrees/
+/tmp/

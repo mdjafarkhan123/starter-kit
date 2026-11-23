@@ -1,0 +1,45 @@
+---
+import Icon from "./Svg.astro";
+import { breadcrumbs } from "../data/site.js";
+
+// Inside every inner page's hero, never on the homepage. The page passes the same `items` to Layout's
+// `breadcrumbs` prop, so the visible trail always matches the BreadcrumbList structured data.
+export interface Crumb {
+    label: string;
+    /** Address of the page; the last item (the current page) has none. */
+    href?: string;
+}
+interface Props {
+    /** Home is added first; list the parents, then the current page. */
+    items: Crumb[];
+    /** "light" on the dark photo hero. */
+    tone?: "dark" | "light";
+}
+const { items, tone = "dark" } = Astro.props;
+const trail: Crumb[] = [{ label: breadcrumbs.home, href: "/" }, ...items];
+---
+
+<nav class:list={["crumbs", { "crumbs--light": tone === "light" }]} aria-label={breadcrumbs.label}>
+    <ol class="crumbs__list">
+        {
+            trail.map((crumb, index) => {
+                const current = index === trail.length - 1;
+                return (
+                    <li class="crumbs__item">
+                        {index > 0 && <Icon name="chevron-right" src="abovethefold" size={14} className="crumbs__sep" />}
+                        {current ? (
+                            <span class="crumbs__current" aria-current="page">
+                                {crumb.label}
+                            </span>
+                        ) : (
+                            <a class="crumbs__link" href={crumb.href}>
+                                {index === 0 && <Icon name="house" src="abovethefold" size={15} />}
+                                {crumb.label}
+                            </a>
+                        )}
+                    </li>
+                );
+            })
+        }
+    </ol>
+</nav>

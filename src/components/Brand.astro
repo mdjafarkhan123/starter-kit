@@ -1,0 +1,22 @@
+---
+import Logo from "./Logo.astro";
+import { publicSite } from "../data/client.js";
+import { navigation } from "../data/site.js";
+
+interface Props {
+    /** "light" for dark backgrounds (footer, mobile menu). */
+    tone?: "dark" | "light";
+}
+const { tone = "dark" } = Astro.props;
+const [first, ...rest] = publicSite.name.split(" ");
+---
+
+<!-- The link's name is the visible brand name plus a hidden "— Home", so speech users can say what they see. -->
+<a class:list={["brand", { "brand--light": tone === "light" }]} href="/">
+    <Logo class="brand__mark" />
+    <span class="brand__name">
+        {first}
+        <span class="brand__subtitle">{rest.join(" ")}</span>
+    </span>
+    <span class="visually-hidden"> — {navigation.homeLabel}</span>
+</a>

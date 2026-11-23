@@ -1,0 +1,8 @@
+/* Homepage first-screen CSS (1440 and 390), inlined through Layout's `critical` prop. Everything below the
+   first screen goes in home.scss. Plain CSS: write media queries with the breakpoint values in
+   utils/_mixins.scss. */
+
+/*======== Hero ========*/
+.hero__wrapper {
+    padding-block: var(--space-fluid-2xl);
+}

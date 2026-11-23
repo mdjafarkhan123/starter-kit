@@ -1,0 +1,21 @@
+---
+// Homepage: empty until the new design is drawn in design.pen. Build it section by section, using the section
+// structure in CLAUDE.md; copy comes from src/data/home.js.
+import Layout from "../layout/Layout.astro";
+import { homeSeo, hero } from "../data/home.js";
+import homeCriticalCss from "../styles/pages/home/critical.css?raw";
+import homeStyle from "../styles/pages/home/home.scss?url";
+---
+
+<Layout critical={[homeCriticalCss]} title={homeSeo.title} description={homeSeo.description}>
+    <section id="hero" class="hero" aria-labelledby="hero-heading">
+        <div class="hero__wrapper container">
+            <h1 id="hero-heading">{hero.title}</h1>
+        </div>
+    </section>
+
+    <Fragment slot="bottom-style">
+        <link rel="stylesheet" href={homeStyle} media="print" onload="this.media='all'" />
+        <noscript><link rel="stylesheet" href={homeStyle} /></noscript>
+    </Fragment>
+</Layout>

@@ -1,0 +1,49 @@
+/* Inner pages: the page hero, breadcrumbs and facts row every inner page shows first.
+   Inlined by Layout on every page that passes breadcrumbs.
+   Plain CSS inlined in the page head: write media queries with the breakpoint values in utils/_mixins.scss. */
+
+/*======== Breadcrumbs (inside every inner page's hero) ========*/
+.crumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xsm);
+    font-size: var(--fs-xsm);
+    font-weight: 500;
+    color: var(--color-text-dark);
+}
+.crumbs__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xsm);
+}
+.crumbs__link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+}
+.crumbs__link:hover {
+    color: var(--color-heading-dark);
+    text-decoration: underline;
+}
+.crumbs__sep {
+    opacity: 0.5;
+}
+.crumbs__current {
+    font-weight: 600;
+    color: var(--color-heading-dark);
+}
+.crumbs--light .crumbs__list {
+    color: rgb(255 255 255 / 0.7);
+}
+.crumbs--light .crumbs__link:hover,
+.crumbs--light .crumbs__current {
+    color: var(--color-white);
+}
+.crumbs--light .crumbs__sep {
+    opacity: 0.6;
+}
+/*======== Page hero (inner pages) ========*/
+/* The inner-page hero is designed with the first inner page. */
