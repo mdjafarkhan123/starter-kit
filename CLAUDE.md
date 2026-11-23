@@ -37,33 +37,6 @@ done, work in a separate copy as `.claude/skills/campaign-memory/copies.md` says
 - For design work, read `START.md`, `business.md`, and look at everything in `design-reference/`.
 - For UI work, inspect `src/components` for reusable components before writing new markup.
 
-## Design rules (Jafar's standing taste)
-
-These came from building earlier sites; they apply to every design and build in this project.
-
-- **References are inspiration.** Screenshots in `design-reference/` and sites listed in
-  `design-reference/reference` shape design sense (type scale, colour rhythm, restraint). Never copy their
-  sections or layouts; make original moves that fit the brand. When visiting live reference sites, read
-  styles through page scripts; no screenshots unless asked.
-- **Mobile is its own design.** Design phone screens as their own composition: same content and brand, but
-  phone-native patterns where they fit (swipe rows instead of grids, toggles instead of wide tables, one plan at
-  a time, collapsible footer, sticky call/quote bar). Never just stack the desktop sections.
-- **Surfaces never blend.** Cards, panels and alternating bands always use a different colour from the page
-  background (never white cards on a white page; a pale tint on a pale page blends too). Check background,
-  white and offwhite/tint are distinct, and small text on tints keeps 4.5:1 contrast.
-- **Fit content to page intent.** For each page, name the visitor's first question and make every hero
-  element answer it. Special pages (404, thank-you, legal) get a composition that shows what they are: a 404
-  must read as a 404 at a glance. Reuse the homepage's style tokens, not another page's content.
-- **Simple content, beautiful look.** When Jafar calls something plain, static or minimal, keep the same
-  content and improve the visual treatment (colour panels, type scale, accent font, depth). Do not add
-  information, data or interactive widgets; ask before adding new UI to a card.
-- **No extra writing per page.** Reading templates (articles, privacy, terms) never need a block someone must
-  write for each page (summary, quick-answer box). Use what exists: title, description, photo, the text.
-- **Contractor proof.** Clients' reviews are on Google, then Facebook, plus 4–5 trust badges (BBB, Google
-  Guaranteed...). Never add Yelp, Houzz, Trustpilot or similar unless the client has them.
-- **Videos outrank photos.** In proof blocks, show a job video on the first screen and video sections before
-  photo grids. Client clips are upright phone videos: 9:16 cards. Never autoplay with sound.
-
 ## Working with Jafar
 
 - **Review whole pages.** Jafar judges finished pages, one at a time (desktop first), not component kits,
