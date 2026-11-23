@@ -4,11 +4,11 @@
 // Its first-screen styles are in styles/pages/not-found/critical.css.
 import Layout from "../layout/Layout.astro";
 import { contactLinks } from "../data/client.js";
-import { notFoundPage as copy } from "../data/not-found.js";
+import { notFoundPage as copy } from "../trade/data/not-found.js";
 import notFoundCriticalCss from "../styles/pages/not-found/critical.css?raw";
 ---
 
-<Layout critical={[notFoundCriticalCss]} title={copy.seo.title} description={copy.seo.description} robots="noindex, follow">
+<Layout critical={[notFoundCriticalCss]} title={copy.seo.title} description={copy.seo.description} robots="noindex, follow" canonicalUrl={false}>
     <section id="not-found" class="not-found" aria-labelledby="not-found-heading">
         <div class="not-found__wrapper container">
             <p class="not-found__numerals" aria-hidden="true">{copy.numerals}</p>

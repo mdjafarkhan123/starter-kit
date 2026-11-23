@@ -11,12 +11,14 @@ each site.
 2. In the copy: `npm install`, then `npm run build` once. It should build two pages (home and 404) with no
    warnings.
 3. `git init` and make a first commit, so every later change shows against the clean kit.
+4. Rename `trades/example/` to the first trade you will show (`trades/cleaning/`). Every trade is a folder of
+   content in `trades/`; `TRADES.md` explains how trades work and how to add one.
 
 ## 2. Give the new session what it needs
 
 - `design-reference/` — inspiration screenshots, and website URLs in `design-reference/reference`.
-- `src/data/client.js` — the client's real facts, if known now (name, city, phone, hours, address, website).
-  Placeholders are fine while designing.
+- `trades/<trade>/data/client.js` — the business facts, if known now (name, city, phone, hours, address,
+  website). Placeholders are fine while designing.
 - `business.md` — what Jafar's agency offers; change only if the offer changed.
 
 ## 3. Start the campaign
@@ -32,7 +34,7 @@ The campaign-memory skill plans it in `docs/plans/` and keeps the position in `M
 2. Design tokens from `design.pen` into `src/styles/critical.css`: values change, names stay. Pick fonts and
    replace the files in `public/fonts` (keep the family names Heading, Body, Accent, or update the
    `@font-face` blocks and the preloads in Layout together).
-3. Homepage built: Header and Footer restyled, sections in `index.astro`, copy in `home.js`, first-screen CSS
+3. Homepage built: Header and Footer restyled, sections in `index.astro`, copy in `trades/<trade>/data/home.js`, first-screen CSS
    in `pages/home/critical.css`, the rest in `home.scss`.
 4. Inner pages designed, then built, one at a time. Shared blocks become components when a second page needs
    them.
@@ -42,14 +44,14 @@ The campaign-memory skill plans it in `docs/plans/` and keeps the position in `M
 
 | What                  | Where                                                             |
 | --------------------- | ----------------------------------------------------------------- |
-| Client facts          | `src/data/client.js` (every placeholder: Acme, Springfield, (555)) |
-| Site URL              | `publicSite.websiteUrl` and the `Sitemap:` line in `public/robots.txt` |
-| Logo mark             | `src/assets/images/logo/logo.svg` (classes `logo__bg`, `logo__icon`) |
+| Client facts          | `trades/<trade>/data/client.js` (every placeholder: Acme, Springfield, (555)) |
+| Site URL              | `websiteUrl` in `client.js` and the `Sitemap:` line in `public/robots.txt` |
+| Logo mark             | `trades/<trade>/images/logo/logo.svg` (classes `logo__bg`, `logo__icon`) |
 | Favicon               | `public/favicon.svg`                                              |
-| Share image           | `src/assets/images/share/share.jpg` (any size, cropped to 1200 × 630) |
+| Share image           | `trades/<trade>/images/share/share.jpg` (any size, cropped to 1200 × 630) |
 | Fonts                 | `public/fonts/*.woff2`                                            |
 | Icons                 | `public/abovethefold.svg` (first screen) and `public/sprite.svg` (the rest) |
-| Menu                  | `navigation.items` in `src/data/site.js`                          |
+| Menu                  | `navigation.items` in `trades/<trade>/data/site.js`               |
 
 ## What the kit leaves out on purpose
 
@@ -61,4 +63,4 @@ the new site needs one of those features, build it for the new design; the old s
 ## Keeping the kit current
 
 When a site fixes something in the shared engineering (Layout, the build checks, the critical-CSS pipeline,
-`menu.js`, the campaign skill, the agent rules), make the same fix here, so the next site starts with it.
+`menu.js`, the trade setup, the campaign skill, the agent rules), make the same fix here, so the next site starts with it.

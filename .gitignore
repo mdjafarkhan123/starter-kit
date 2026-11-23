@@ -7,3 +7,6 @@ dist/
 /.agent-work/
 /.worktrees/
 /tmp/
+
+# The current trade (a link to trades/<trade>/, made by astro.config.mjs)
+/src/trade

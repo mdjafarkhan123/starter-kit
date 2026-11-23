@@ -1,11 +1,11 @@
 /**
  * site.js
  * Site-wide copy: page metadata defaults, menus, header, footer and shared labels.
- * Keep all editable text in src/data so .astro files stay presentation-only.
+ * Keep all editable text in the trade's data files so .astro files stay presentation-only.
  * Add new site-wide groups here as named exports (quote form, sticky bar, announcement...).
  */
 
-import { publicSite } from "./client.js";
+import { publicSite } from "../../../src/data/client.js";
 
 /* ============================ Page metadata ============================ */
 export const seo = {
@@ -17,7 +17,7 @@ export const seo = {
     organizationDescription: `${publicSite.name} is a local service business in ${publicSite.areaName}.`,
     priceRange: "$$",
     currency: "USD",
-    // Describes the default sharing image (src/assets/images/share/share.jpg) on social cards.
+    // Describes the default sharing image (trades/<trade>/images/share/share.jpg) on social cards.
     shareImageAlt: `${publicSite.name}, ${publicSite.city}`,
 };
 

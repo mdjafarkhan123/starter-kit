@@ -2,10 +2,10 @@
  * not-found.js
  * Copy for the not-found page (src/pages/404.astro), shown for any wrong address with a 404 status and kept
  * out of Google. Its design is redone per site: it must read as a 404 at a glance, not as a copied hero.
- * Keep all editable text in src/data so .astro files stay presentation-only.
+ * Keep all editable text in the trade's data files so .astro files stay presentation-only.
  */
 
-import { publicSite } from "./client.js";
+import { publicSite } from "../../../src/data/client.js";
 
 const brand = publicSite.name.split(" ")[0];
 

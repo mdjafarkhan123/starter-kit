@@ -11,9 +11,9 @@ import innerCriticalCss from "../styles/pages/inner/critical.css?raw";
 import type { Crumb } from "../components/Breadcrumbs.astro";
 import { getImage } from "astro:assets";
 import { publicSite } from "../data/client.js";
-import { breadcrumbs as crumbLabels, navigation, seo } from "../data/site.js";
+import { breadcrumbs as crumbLabels, navigation, seo } from "../trade/data/site.js";
 // Default sharing image (1200 x 630 at build). Replace the file with the new site's hero photo.
-import ShareImage from "../assets/images/share/share.jpg";
+import ShareImage from "../trade/images/share/share.jpg";
 
 // Define TypeScript props for flexible page-level SEO configuration
 interface Props {
@@ -23,7 +23,8 @@ interface Props {
     author?: string;
     ogImage?: string;
     ogType?: string;
-    canonicalUrl?: string;
+    // false: the page has no address of its own (404, shown at any wrong address), so no canonical or og:url.
+    canonicalUrl?: string | false;
     robots?: string;
     // Extra schema.org nodes for this page (FAQPage, BlogPosting...), added to the site graph.
     schema?: Record<string, unknown>[];
@@ -48,7 +49,7 @@ function minifyCss(css: string) {
     return minified.get(css)!;
 }
 
-// Page defaults come from src/data so a reskin never touches this file.
+// Page defaults come from the trade's data files so a reskin never touches this file.
 const {
     title: fullTitle = seo.home.title,
     description = seo.home.description,
@@ -86,10 +87,12 @@ const defaultShare = await getImage({ src: ShareImage, width: 1200, height: 630,
 const shareImage = new URL(ogImage || defaultShare.src, publicSite.websiteUrl).href;
 
 // Dynamically generate the current absolute URL for canonical tag
+// Demo builds (one per trade, scripts/build-demos.js) are never indexed: they show placeholder businesses.
+const demoBuild = Boolean(process.env.DEMO_URL);
 const cleanCanonical =
-    canonicalUrl || new URL(Astro.url.pathname, publicSite.websiteUrl).href;
+    canonicalUrl === false ? null : canonicalUrl || new URL(Astro.url.pathname, publicSite.websiteUrl).href;
 
-// Structured data: replace the placeholder facts in src/data/client.js with the client's verified details.
+// Structured data: replace the placeholder facts in trades/<trade>/data/client.js with the client's verified details.
 const { address, contact, hours } = publicSite;
 const siteUrl = publicSite.websiteUrl;
 const businessId = `${siteUrl}/#business`;
@@ -119,7 +122,7 @@ const business = {
         "@type": "Person",
         name: publicSite.owner,
     },
-    // When the site gets a services list (src/data/services.js), add its hasOfferCatalog here.
+    // When the site gets a services list (trades/<trade>/data/services.js), add its hasOfferCatalog here.
     sameAs: Object.values(publicSite.social).filter(Boolean),
 };
 const website = {
@@ -131,7 +134,7 @@ const website = {
     publisher: { "@id": businessId },
 };
 // Inner pages: the page itself and its breadcrumb trail (Home first, the current page last).
-const pageSchema = breadcrumbs
+const pageSchema = breadcrumbs && cleanCanonical
     ? [
           {
               "@type": pageType,
@@ -169,18 +172,18 @@ const schemaData = {
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <meta name="robots" content={robots} />
+        <meta name="robots" content={demoBuild ? "noindex, nofollow" : robots} />
         <meta name="author" content={author} />
 
         <!-- Primary SEO Meta Tags -->
         <title>{title}</title>
         <meta name="description" content={description} />
         {keywords && <meta name="keywords" content={keywords} />}
-        <link rel="canonical" href={cleanCanonical} />
+        {cleanCanonical && <link rel="canonical" href={cleanCanonical} />}
 
         <!-- Open Graph / Facebook (Crucial for Social Media visibility & CTR) -->
         <meta property="og:type" content={ogType} />
-        <meta property="og:url" content={cleanCanonical} />
+        {cleanCanonical && <meta property="og:url" content={cleanCanonical} />}
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={shareImage} />
@@ -195,7 +198,7 @@ const schemaData = {
             name="twitter:card"
             content="summary_large_image"
         />
-        <meta name="twitter:url" content={cleanCanonical} />
+        {cleanCanonical && <meta name="twitter:url" content={cleanCanonical} />}
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={shareImage} />
