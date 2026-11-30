@@ -19,7 +19,6 @@ each site.
 - `design-reference/` — inspiration screenshots, and website URLs in `design-reference/reference`.
 - `trades/<trade>/data/client.js` — the business facts, if known now (name, city, phone, hours, address,
   website). Placeholders are fine while designing.
-- `business.md` — what Jafar's agency offers; change only if the offer changed.
 
 ## 3. Start the campaign
 

@@ -8,7 +8,10 @@ Load every skill that fits the current task, and tell subagents which skills to 
 
 | Work / Subject / Topic / Stage                                                                                       | Skill                                     |
 | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| Work spanning more than one session; starting, resuming, checkpointing or finishing a campaign; checking agent setup | `.claude/skills/campaign-memory/SKILL.md` |
+| Work spanning more than one session; starting, resuming, saving at session end or finishing a campaign; checking agent setup | `.claude/skills/campaign-memory/SKILL.md` |
+
+**Saving campaign memory.** In campaign work, before saying you are done, ask Jafar
+"Shall I update the campaign memory now?" and save once he says yes.
 
 ## Working together
 
@@ -34,7 +37,7 @@ done, work in a separate copy as `.claude/skills/campaign-memory/copies.md` says
 - Read the files you will change and their existing callers or imports.
 - For page or layout work, read `src/layout/Layout.astro`, `src/pages/index.astro` and `src/pages/404.astro`.
 - For content work, read `TRADES.md` and the trade folder's data files you will change.
-- For design work, read `START.md`, `business.md`, and look at everything in `design-reference/`.
+- For design work, read `DesignPreference.md` (then the page for your stage) and look at everything in `design-reference/`.
 - For UI work, inspect `src/components` for reusable components before writing new markup.
 
 ## Working with Jafar

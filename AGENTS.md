@@ -9,6 +9,9 @@ work from planning through design, building, checking and handover, including `r
 check the project's setup. It keeps the current position in `Memory/`. Clear single-session tasks take its short
 path.
 
+**Saving campaign memory.** In campaign work, before saying you are done, ask Jafar
+"Shall I update the campaign memory now?" and save once he says yes.
+
 ## Working together
 
 Several agents work in the main project folder, on `main`, at the same time. Claims keep them apart; manage
@@ -33,7 +36,7 @@ done, work in a separate copy as `.claude/skills/campaign-memory/copies.md` says
 - Read the files you will change and their existing callers or imports.
 - For page or layout work, read `src/layout/Layout.astro`, `src/pages/index.astro` and `src/pages/404.astro`.
 - For content work, read `TRADES.md` and the trade folder's data files you will change.
-- For design work, read `START.md`, `business.md`, and look at everything in `design-reference/`.
+- For design work, read `DesignPreference.md` (then the page for your stage) and look at everything in `design-reference/`.
 - For UI work, inspect `src/components` for reusable components before writing new markup.
 
 ## Design rules (Jafar's standing taste)
