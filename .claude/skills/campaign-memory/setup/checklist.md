@@ -8,13 +8,13 @@ both and let him choose. `<skill>` stands for `.claude/skills/campaign-memory`.
    `git init -b main`. `git config user.email` prints an author; otherwise ask Jafar which name and email to save
    under, and set them for this project. `git branch --show-current` prints `main`; a project with no saves yet
    renames its branch with `git branch -m main`, and one with saves asks Jafar.
-2. **Instruction files.** `CLAUDE.md` (Claude) and `AGENTS.md` (Codex) exist in the project folder. Create a
-   missing one with the project folder's name as its `#` heading.
-3. **Campaigns rule.** Each instruction file tells agents when to load `campaign-memory`, as a rule or a skills
+2. **Instruction file.** `CLAUDE.md` exists in the project folder. If it is missing, create it with the project
+   folder's name as its `#` heading.
+3. **Campaigns rule.** `CLAUDE.md` tells agents when to load `campaign-memory`, as a rule or a skills
    table row; otherwise append [campaigns-rule.md](campaigns-rule.md).
-4. **Save rule.** Each instruction file contains `Shall I update the campaign memory now?`; otherwise append
+4. **Save rule.** `CLAUDE.md` contains `Shall I update the campaign memory now?`; otherwise append
    [save-rule.md](save-rule.md).
-5. **Claim rules.** Each instruction file contains `<skill>/scripts/agent-work.py`; otherwise append
+5. **Claim rules.** `CLAUDE.md` contains `<skill>/scripts/agent-work.py`; otherwise append
    [working-together.md](working-together.md).
 6. **Ignored folders.** `git check-ignore .agent-work/x .worktrees/x tmp/x` prints all three paths. For each one
    missing, add its line to `.gitignore`: `/.agent-work/` (the claim board), `/.worktrees/` (separate copies),
