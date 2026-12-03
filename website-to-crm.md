@@ -54,6 +54,9 @@ page, and the business gets a client, a Request with the customer's answers, and
    **Requests** shows a new Request titled with the form's name, listing the answers, and the visitor landed on
    `/thank-you/`. Done when every form on the site has made one Request. Tell Jafar which test Requests to delete.
 
+5. **Read the forms** in the CRM (Website › Forms › Read the forms; see Reference). Done when every form on the
+   site shows as a card with its questions in the page's own words, none marked "Not read yet".
+
 ### Reference
 
 #### Field rules
@@ -75,7 +78,7 @@ How answers read in the CRM:
 
 - **Questions** read as the field name in words until the CRM reads the site's forms (`water_heater_age` reads
   "Water heater age"), then as the words in the field's `<label>`. Give every field a `<label for>` with the
-  words a contractor would say.
+  words a contractor would say. See "Reading the forms" below.
 - **Choices** (radio buttons, dropdowns, tick boxes) arrive as their `value`. Make each `value` the words the
   customer sees: `value="Emergency"`, `value="This week"`. Tick boxes sharing one name arrive as one answer
   ("Kitchen, Bathroom").
@@ -184,11 +187,29 @@ kept in the business's Probably spam list for 90 days, and the visitor sees the 
   Each form's check stays off until the CRM reads the forms and sees the widget on its page; then a send
   without a pass goes to Probably spam.
 
+#### Reading the forms
+
+After the site goes live, and after every change to a form, open the business in the CRM (Open as Uplift) and
+press **Website › Forms › Read the forms**. The CRM reads the live site and shows each form as a card with its
+pages and questions in the page's own words; leads that arrive afterwards use those words.
+
+- **Which pages:** the home page, every page in `/sitemap-index.xml` (else `/sitemap.xml`), and pages leads were
+  sent from; at most 50. Keep Astro's sitemap on, or a form on an unlisted page is only found once a lead used it.
+- **Which forms:** every `<form>` with a hidden `form` field, or whose `action` is the sending address. Other forms
+  (site search, newsletter) are left alone.
+- **The form's heading:** the form's `aria-label`, else a heading inside it, else the nearest heading above it.
+- **A question's words:** its `<label for>`, else the `<label>` around it; for radio buttons and tick-box groups,
+  the `<fieldset>`'s `<legend>`; else `aria-label` or `placeholder`. A trailing `*` or `:` is dropped.
+- **Kinds:** a dropdown, radio buttons or several tick boxes sharing a name are a choice (their `value`s are the
+  choices); one tick box is yes or no; a file field is photos or files; anything else is a typed answer.
+- **The robot check** turns on for a form whose page has the `cf-turnstile` box inside the form.
+- The site's address is learned from its first visit (section 1), so read the forms after one visit.
+
 #### Not ready yet
 
 Leave these out until this file lists them as ready. Each comes with its own field rules when its CRM part is
 built.
 
 - **"Send a test lead"** in the Control Room, for testing without alerting the business.
-- **Reading the forms:** the CRM will read each form's labels and choices from the pages, at Publish for sites
-  in the CRM's website editor and with a "Read the forms" button for the rest.
+- **Reading the forms at Publish:** for sites in the CRM's website editor, Publish will read the forms by itself.
+  Until then, press "Read the forms" (above).
