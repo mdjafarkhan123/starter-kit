@@ -93,7 +93,8 @@ exactly these, with the business's name filled in:
 > Consent is not a condition of purchase.
 
 Leave the box unticked by default and optional. A tick with a number that cannot get texts still makes the lead,
-with the note "This number can't get texts". A copy button for these words comes with the forms list.
+with the note "This number can't get texts". Website › Forms › a form › Setup › **Copy words** copies them with
+the business's name already in.
 
 #### Sending
 
@@ -205,11 +206,28 @@ pages and questions in the page's own words; leads that arrive afterwards use th
 - **The robot check** turns on for a form whose page has the `cf-turnstile` box inside the form.
 - The site's address is learned from its first visit (section 1), so read the forms after one visit.
 
+#### Setting up a form
+
+In Website › Forms, open a form. The owner, staff allowed to manage forms and Uplift (Open as Uplift) can change
+these; each applies to leads that arrive afterwards.
+
+- **Say what this is** (a question's ⋯ menu): when a field has an odd name, mark it Name, Phone, Email, Address
+  or ZIP or postcode and it fills the client, as the standard names do. Mark one "Service" and its answer names
+  the Request ("Water heater"); mark a choice "How did you hear about us?" and its answer is a new client's Lead
+  source. Prefer the standard names in the site's code; marking is for sites already built.
+- **Rename question** and **Hide from the Request**; the Setup tab renames the form and lists hidden questions.
+
+#### Send a test lead
+
+After the site goes live, press **Send a test lead** on a form (Website › Forms, Open as Uplift), then fill in
+that form on the live website with the name `Uplift test` within 15 minutes. The CRM makes a Request titled
+"Test lead · …" that alerts no one, starts no automation and is left out of the form's numbers; the form says
+whether it arrived or landed in Probably spam and why. Press **Delete test lead** when done.
+
 #### Not ready yet
 
 Leave these out until this file lists them as ready. Each comes with its own field rules when its CRM part is
 built.
 
-- **"Send a test lead"** in the Control Room, for testing without alerting the business.
 - **Reading the forms at Publish:** for sites in the CRM's website editor, Publish will read the forms by itself.
   Until then, press "Read the forms" (above).
