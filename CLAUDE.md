@@ -17,7 +17,8 @@ Load every skill that fits the current task, and tell subagents which skills to 
 | Work spanning more than one session; starting, resuming, saving at session end or finishing a campaign; checking agent setup | `.claude/skills/campaign-memory/SKILL.md`    |
 | Writing or editing agent instructions: a skill or `CLAUDE.md`                                                                | `.claude/skills/writing-for-agents/SKILL.md` |
 
-**Saving campaign memory.** In campaign work, before ending the current session whether by you or User update the memory all the way end or ask user "Shall I update the campaign memory now?" and save once he says yes.
+**Saving campaign memory.** In campaign work, before saying you are done, ask Jafar
+"Shall I update the campaign memory now?" and save once he says yes.
 
 ## Working together
 

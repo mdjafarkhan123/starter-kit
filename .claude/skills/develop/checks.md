@@ -26,4 +26,5 @@ in your scratchpad.
 In Pencil, export each top-level section of the desktop and phone frames on its own (a whole frame comes out
 shrunk). Screenshot the page at the same widths as the frames and compare section by section, measuring tops and
 heights in the browser. Where they differ, read the exact values from `design.pen`. Colour variants of shared
-components count. Fix and compare again before you show Jafar.
+components count. Text and photos may differ from the design; only the design counts. Fix and compare again before
+you show Jafar.
