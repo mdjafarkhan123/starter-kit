@@ -20,12 +20,6 @@ Load every skill that fits the current task, and tell subagents which skills to 
 **Saving campaign memory.** In campaign work, before saying you are done, ask Jafar
 "Shall I update the campaign memory now?" and save once he says yes.
 
-## The CRM
-
-Forms, the visit counter, chat, or anything else the site sends to or gets from the CRM: follow
-`website-to-crm.md`. It is a copy of the UCRM project's guide, replaced whenever that changes; ask Jafar to have
-it changed in UCRM rather than editing it here.
-
 ## Working together
 
 Several agents work in the main project folder, on `main`, at the same time. Claims keep them apart; manage
