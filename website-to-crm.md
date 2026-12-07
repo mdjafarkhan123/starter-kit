@@ -190,9 +190,15 @@ kept in the business's Probably spam list for 90 days, and the visitor sees the 
 
 #### Reading the forms
 
-After the site goes live, and after every change to a form, open the business in the CRM (Open as Uplift) and
-press **Website › Forms › Read the forms**. The CRM reads the live site and shows each form as a card with its
-pages and questions in the page's own words; leads that arrive afterwards use those words.
+**A site in the CRM's website editor needs no press:** every publish that goes live, a bring-back included, reads
+the forms from the finished pages. A form's `action` names its website; a script-sent form with no `action` is
+read this way only when the business has one website. The publish is refused when a form's texting box does not
+sit in the form with the CRM's words, label and description both. Those words must not be editable boxes: put
+`data-cms-auto` on their element, with the business name from Settings.
+
+For any other site, after it goes live and after every change to a form, open the business in the CRM (Open as
+Uplift) and press **Website › Forms › Read the forms**. The CRM reads the live site and shows each form as a card
+with its pages and questions in the page's own words; leads that arrive afterwards use those words.
 
 - **Which pages:** the home page, every page in `/sitemap-index.xml` (else `/sitemap.xml`), and pages leads were
   sent from; at most 50. Keep Astro's sitemap on, or a form on an unlisted page is only found once a lead used it.
@@ -223,11 +229,3 @@ After the site goes live, press **Send a test lead** on a form (Website › Form
 that form on the live website with the name `Uplift test` within 15 minutes. The CRM makes a Request titled
 "Test lead · …" that alerts no one, starts no automation and is left out of the form's numbers; the form says
 whether it arrived or landed in Probably spam and why. Press **Delete test lead** when done.
-
-#### Not ready yet
-
-Leave these out until this file lists them as ready. Each comes with its own field rules when its CRM part is
-built.
-
-- **Reading the forms at Publish:** for sites in the CRM's website editor, Publish will read the forms by itself.
-  Until then, press "Read the forms" (above).
