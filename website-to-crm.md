@@ -92,7 +92,9 @@ exactly these, with the business's name filled in:
 > appointments. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.
 > Consent is not a condition of purchase.
 
-Leave the box unticked by default and optional. A tick with a number that cannot get texts still makes the lead,
+Leave the box unticked by default, and make the tick required to send the form (`required`; Jafar, 2026-12-07).
+Texting registration reviewers refuse a required box: for a business they turn down, make it optional. Put links to
+the website's privacy policy and terms after the words. A tick with a number that cannot get texts still makes the lead,
 with the note "This number can't get texts". Website › Forms › a form › Setup › **Copy words** copies them with
 the business's name already in.
 
