@@ -11,14 +11,18 @@ const trade = useTrade(process.env.TRADE);
 // Its colours (trades/<trade>/colors.css) may only set the design's colour tokens; anything else stops the build.
 checkTradeColors(trade);
 // Demo builds (npm run build:demos) set DEMO_URL and serve each trade under /<trade>/; a client build sits at /.
+// DEMO_BASE puts every trade one folder deeper, for a host that shows several designs: DEMO_BASE=/design-1 serves
+// trades/roofing/ at /design-1/roofing/ (Uplift's preview server).
 const demo = Boolean(process.env.DEMO_URL);
+const demoBase = (process.env.DEMO_BASE ?? "").replace(/\/+$/, "");
+if (demoBase && !/^(\/[a-z0-9][a-z0-9-]*)+$/.test(demoBase)) throw new Error(`DEMO_BASE must look like /design-1, not "${demoBase}"`);
 const { publicSite } = await import("./src/data/client.js");
 
 // https://astro.build/config
 export default defineConfig({
     // Production URL for the sitemap and canonical links; set it in trades/<trade>/data/client.js (websiteUrl).
     site: publicSite.websiteUrl,
-    base: demo ? `/${trade}` : "/",
+    base: demo ? `${demoBase}/${trade}` : "/",
     
     // Enable sitemap auto-generation on build
     integrations: [

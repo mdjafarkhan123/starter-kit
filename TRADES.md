@@ -57,7 +57,14 @@ When a new text field is added to the design, add it to every trade folder's dat
 | --- | --- |
 | `npm run dev` | the site for one trade at `/` (`TRADE=<trade>`; without it, the first trade folder A to Z) |
 | `npm run build:demos` | every trade under its own path in one `dist/`, for one Vercel project. Demo pages are hidden from Google (`noindex`, no sitemap). `dist/index.html` lists the trades. |
+| Uplift's preview server | each trade at `preview.upliftcontractor.com/<design>/<trade>/`, built by the CRM a minute after a push to the server's copy (`TRADE=<trade> DEMO_URL=https://preview.upliftcontractor.com DEMO_BASE=/<design> astro build`). Hidden from Google like every demo. |
 | `TRADE=<trade> npm run build` | a paying client's site: one trade at the root `/` of their own domain, shown to Google, with a sitemap |
+
+## Demos send nothing
+
+A demo shows a made-up business, so its forms never reach anyone: in every demo build `leadWebhookUrl` is empty
+whatever the trade's `client.js` says, and a form goes straight to the thank-you page. A design's thank-you page
+shows `previewNote` from `src/data/client.js` when `demoBuild` is true.
 
 ## How it works
 

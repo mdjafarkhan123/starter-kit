@@ -7,10 +7,18 @@
 
 import { facts } from "../trade/data/client.js";
 
+// Demo builds (scripts/build-demos.js, Uplift's preview server) show a made-up business to people deciding on a
+// design. They are never indexed, and their forms send nothing: a request goes only to the thank-you page.
+export const demoBuild = Boolean(process.env.DEMO_URL);
+
+// What a demo's thank-you page says, so nobody thinks a real business got their request.
+export const previewNote = "This is a preview: your customers' requests would arrive in your CRM.";
+
 export const publicSite = {
     ...facts,
-    // Demo builds (scripts/build-demos.js) are served from the demo host, not the client's domain.
+    // Demo builds are served from the demo host, not the client's domain.
     websiteUrl: process.env.DEMO_URL || facts.websiteUrl,
+    leadWebhookUrl: demoBuild ? "" : facts.leadWebhookUrl,
 };
 
 // Whole years since the founding year ("10 yrs").
