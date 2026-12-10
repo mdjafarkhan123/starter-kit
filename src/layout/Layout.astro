@@ -8,6 +8,8 @@ import baseStyle from "../styles/globals/base.scss?url";
 import { transform } from "lightningcss";
 import criticalCss from "../styles/critical.css?raw";
 import innerCriticalCss from "../styles/pages/inner/critical.css?raw";
+// The trade's own colours: overrides of critical.css's colour tokens (TRADES.md § Colours).
+import tradeColorsCss from "../trade/colors.css?raw";
 import type { Crumb } from "../components/Breadcrumbs.astro";
 import { getImage } from "astro:assets";
 import { publicSite } from "../data/client.js";
@@ -72,11 +74,11 @@ const shortTitle = fullTitle.length > 60 ? fullTitle.replace(publicSite.name, br
 const brandEnding = ` | ${brandWord}`;
 const title = shortTitle.length > 60 && shortTitle.endsWith(brandEnding) ? shortTitle.slice(0, -brandEnding.length) : shortTitle;
 
-// Inline CSS: the shared first screen, the inner-page hero when the page has one (every page with
-// breadcrumbs), then the page's own.
+// Inline CSS: the shared first screen, the trade's colours, the inner-page hero when the page has one (every page
+// with breadcrumbs), then the page's own.
 // Minified as it is inlined, so the comments in the critical files stay in the source only.
 const inlineCss = minifyCss(
-    [criticalCss, breadcrumbs ? innerCriticalCss : "", ...critical]
+    [criticalCss, tradeColorsCss, breadcrumbs ? innerCriticalCss : "", ...critical]
         .filter(Boolean)
         .join("\n"),
 );

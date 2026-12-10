@@ -1,0 +1,11 @@
+/* This trade's colours (TRADES.md § Colours). Set here only the colour tokens from src/styles/critical.css that
+   differ from the design's own; every token left out keeps the design's value. Only `--color-*` tokens that
+   critical.css defines are allowed: anything else stops the build.
+   Example, a red roofing version of a blue design:
+       --color-primary: #b42318;
+       --color-secondary: #912018;
+       --color-hover: #912018;
+       --color-tint: #fde8e6;
+   The example trade uses the design's colours, so the block is empty. */
+:root {
+}

@@ -12,5 +12,8 @@ Read `TRADES.md` first: it explains trade folders, demo builds, root links and `
       `questions.js`.
 
   Follow each file's existing named exports and their object and array shapes.
+- **A trade's colours are in `trades/<trade>/colors.css`**, as overrides of the colour tokens (TRADES.md
+  § Colours). Code always uses the tokens, so a trade can recolour it; a new colour token goes into
+  `critical.css`, never straight into a trade's file.
 - **A new text field or photo goes into every trade folder**, so every trade still builds.
 - **Files that need a fixed URL stay in `public/`**: the favicon, `robots.txt`.

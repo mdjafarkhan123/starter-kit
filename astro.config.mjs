@@ -3,11 +3,13 @@ import yaml from "@rollup/plugin-yaml";
 import sitemap from "@astrojs/sitemap"; // Import the Astro sitemap integration
 import buildChecks from "./src/integrations/build-checks.js";
 import demoPaths from "./src/integrations/demo-paths.js";
-import { useTrade } from "./src/integrations/trade.js";
+import { checkTradeColors, useTrade } from "./src/integrations/trade.js";
 
 // The trade this build shows: trades/<TRADE>/ (default: the first trade folder, A to Z). `TRADE=hvac npm run dev`
 // previews another.
 const trade = useTrade(process.env.TRADE);
+// Its colours (trades/<trade>/colors.css) may only set the design's colour tokens; anything else stops the build.
+checkTradeColors(trade);
 // Demo builds (npm run build:demos) set DEMO_URL and serve each trade under /<trade>/; a client build sits at /.
 const demo = Boolean(process.env.DEMO_URL);
 const { publicSite } = await import("./src/data/client.js");

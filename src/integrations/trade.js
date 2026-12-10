@@ -33,3 +33,22 @@ export function useTrade(name = tradeNames()[0]) {
     }
     return name;
 }
+
+// A trade's own colours: trades/<name>/colors.css holds one `:root { }` block that may set only the `--color-*`
+// tokens src/styles/critical.css defines. Layout inlines it after critical.css, so a token it sets replaces the
+// design's value and a token it leaves out keeps it. Throws, stopping the build, for anything else: a misspelt
+// token would otherwise do nothing without a word.
+export function checkTradeColors(name) {
+    const file = path.join(tradesDir, name, "colors.css");
+    if (!fs.existsSync(file)) throw new Error(`trades/${name}/colors.css is missing: copy one from another trade (see TRADES.md)`);
+    const css = fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").trim();
+    const block = css.match(/^:root\s*\{([^{}]*)\}$/);
+    if (!block) throw new Error(`trades/${name}/colors.css: it may hold only one ":root { }" block of colour tokens`);
+    const critical = fs.readFileSync(path.join(root, "src/styles/critical.css"), "utf8");
+    const known = new Set(critical.match(/--color-[\w-]+(?=\s*:)/g));
+    for (const line of block[1].split(";").map((part) => part.trim()).filter(Boolean)) {
+        const [, token, value] = line.match(/^(--[\w-]+)\s*:\s*(.+)$/s) ?? [];
+        if (!token || !value.trim()) throw new Error(`trades/${name}/colors.css: "${line}" is not "--color-name: value"`);
+        if (!known.has(token)) throw new Error(`trades/${name}/colors.css: ${token} is not a colour token in src/styles/critical.css`);
+    }
+}

@@ -8,6 +8,7 @@ roofing…), so each trade gets its own demo, like `design1.vercel.app/hvac/`. T
 
 ```text
 trades/<trade>/
+  colors.css  the trade's own colours (below)
   data/     every piece of text: client.js (the business facts), site.js (menus, header, footer),
             home.js, not-found.js, and one file per page or topic as the site grows
   images/   every photo and image: logo/, share/, and one folder per page or topic
@@ -20,10 +21,30 @@ trades/<trade>/
   from the facts (years in business, call and text links) and `format.js` turns lists into words.
 - `trades/example/` is the starting trade, with placeholder text (Acme, Springfield, `(555)` numbers).
 
+## Colours
+
+A trade changes colour without code changes. `trades/<trade>/colors.css` holds one `:root { }` block that sets
+the colour tokens from `src/styles/critical.css` that differ for this trade; a token it leaves out keeps the
+design's value. Layout inlines it right after `critical.css`, so it reaches every page.
+
+```css
+:root {
+    --color-primary: #b42318;
+    --color-hover: #912018;
+}
+```
+
+Every trade has the file, empty (`:root { }`) when it uses the design's colours. Only `--color-*` tokens that
+`critical.css` defines are allowed: anything else (another token, a misspelt name, a rule) stops the build with
+the reason (`checkTradeColors` in `src/integrations/trade.js`). Change a token's companions with it: a new
+`--color-primary` usually needs `--color-secondary`, `--color-hover` and `--color-tint` too. Text on a coloured
+background keeps a contrast of at least 4.5:1.
+
 ## Adding a trade
 
 1. Copy a trade folder to `trades/<trade>/`. Use lower case and hyphens: `pressure-washing`.
-2. Change its text in `data/` and replace its photos. Keep the photo file names the data files use.
+2. Change its text in `data/`, its colours in `colors.css`, and replace its photos. Keep the photo file names the
+   data files use.
 3. Run `TRADE=<trade> npm run dev` to see it at `http://localhost:4321/`.
 4. Run `npm run build:demos` to build every trade into `dist/<trade>/`, or `npm run build:demos -- <trade>`
    to build only that one.
